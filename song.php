@@ -1,270 +1,152 @@
 <?php
-//Cabrera, Al Francis S.
-//WD-203
+// Ayson, Jose Miguel E.
+// WD-203
 
-// basic Variables (5)
-$artist = "Bill Withers (Feat. Grover Washington, Jr.)";
-$title = "Just the Two of Us";
-$nounLove = "love"; // Storing a frequently used word
-$nounCastle = "castles"; // Another frequently used word
-$adjectiveCrystal = "crystal"; // Reused adjective
+// song title and artist
+$title = "I Won't Go Home Without You";
+$artist = "Maroon 5";
 
-// numeric Variables  and Operators (2)
-$verseCount = 3; // total number of verses
-$repeatChorus = 2; // times the main line of the chorus repeats
+// number of verses and how many times the chorus repeats
+$verses_count = 4;
+$chorus_repeat = 2;
 
-// numeric operation
-$totalLines = $verseCount * $repeatChorus;
+// arrays containing nouns, verbs, and adjectives used in the song
+$nouns = ["breath", "night", "words", "things", "chance", "weight"];
+$verbs = ["stay", "listen", "cry", "make", "feel", "go"];
+$adjs = ["broken", "hard", "unspoken", "awake"];
 
-// array of nouns
-$nouns = [
-    "raindrops",  // Index 0
-    "beauty",     // Index 1
-    "sun",        // Index 2
-    "rainbows",   // Index 3
-    "mind",       // Index 4
-    "water"       // Index 5
+// chorus lines
+$chorus = [
+    "It's not over tonight",
+    "Just give me one more chance to make it right",
+    "I may not make it through the night",
+    "I won't go home without you"
 ];
 
-// array of verbs
-$verbs = [
-    "fall",       // Index 0
-    "shining",    // Index 1
-    "think",      // Index 2
-    "spend",      // Index 3
-    "make",       // Index 4
-    "try"         // Index 5
-];
-
-// array of Adjectives
-$adjectives = [
-    $adjectiveCrystal, // Index 0: using a variable from above
-    "wasted",          // Index 1
-    "good",            // Index 2
-    "big"              // Index 3
-];
-
-// arrays of song sections 
-
-// main Chorus lines
-$chorusLines = [
-    "Just the two of us",
-    "We can " . $verbs[4] . " it if we " . $verbs[5] // "make it if we try"
-];
-
-// verse lines as a multidimensional array (Verse 1, Verse 2, Verse 3)
+// verses of the song, each verse is an array of lines
 $verses = [
-    // verse 1
     [
-        "I see the " . $adjectives[0] . " " . $nouns[0] . " " . $verbs[0], // Line 1: I see the crystal raindrops fall
-        "And the " . $nouns[1] . " of it all",
-        "Is when the " . $nouns[2] . " comes " . $verbs[1] . " through", // Line 3: sun comes shining through
-        "To " . $verbs[4] . " those " . $nouns[3] . " in my " . $nouns[4], // Line 4: make those rainbows in my mind
-        "When I " . $verbs[2] . " of you sometime",
-        "And I wanna " . $verbs[3] . " some time with you" // Line 6: spend some time with you
+        "I asked her to ".$verbs[0],
+        "But she wouldn't ".$verbs[1],
+        "And she left before I had the ".$nouns[2]." to say, oh",
+        "The ".$nouns[0]." that would mend the ".$adjs[0]." ".$nouns[3],
+        "But now it's far too late, she's gone away"
     ],
-    // verse 2
     [
-        "We look for " . $nounLove . ", no time for tears",
-        $adjectives[1] . " " . $nouns[5] . "'s all that is", // Line 2: Wasted water's all that is
-        "And it don't " . $verbs[4] . " no flowers grow",
-        $adjectives[2] . " things might come to those who wait",
-        "Not for those who wait too late",
-        "We gotta go for all we know"
+        "Every ".$nouns[1]." you ".$verbs[2]." yourself to sleep",
+        "Thinking: 'Why does this happen to me?'",
+        "Why does every moment have to be so ".$adjs[1]."?",
+        "Hard to ".$verbs[3]." that"
     ],
-    // verse 3
     [
-        "I hear the " . $adjectives[0] . " " . $nouns[0] . " " . $verbs[0], // Line 1: I hear the crystal raindrops fall
-        "On the window down the hall",
-        "And it becomes the morning dew",
-        "And darling when the morning comes",
-        "And I see the morning sun",
-        "I wanna be the one with you"
+        "The taste of her ".$nouns[4],
+        "I'll never get over",
+        "The noises that you made kept me ".$adjs[3],
+        "The ".$nouns[5]." of the things that remained ".$adjs[2],
+        "Built up so much it crushed us everyday"
+    ],
+    [
+        "Of all the things I felt but never really shown",
+        "Perhaps the worst is that I ever let you ".$verbs[5],
+        "I should not ever let you ".$verbs[5].", oh, oh, oh"
     ]
 ];
-
-// examples of Type Juggling
-
-// string to Numeric conversion (Addition) 
-$jugglingExample1 = "The main chorus repeats " . $repeatChorus . " times.";
-
-// numeric to String conversion (Concatenation)
-$jugglingExample2 = "A total of " . $totalLines . " key verse lines programmed."; 
-
-// output HTML 
 ?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>PHP Lyric Remix: <?php echo $title; ?></title>
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
-
-
-    body {
-        background-color: #191414; 
-        color: #fff; 
-        font-family: 'Montserrat', sans-serif; 
-        line-height: 1.6;
-        margin: 0;
-        padding: 0;
-        text-align: center;
-    }
-
-    .container {
-        max-width: 700px;
-        margin: auto;
-        background: #1db954; 
-        padding: 20px;
-        border-radius: 20px; 
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); 
-    }
-
-    h1 {
-        font-size: 3em; 
-        color: #fff;
-        margin-bottom: 20px;
-        font-weight: 700; 
-    }
-
-    .meta-info {
-        font-size: 1.2em;
-        color: #b3b3b3; 
-        margin-bottom: 30px;
-    }
-
-    h2 {
-        font-size: 1.5em; 
-        color: #b3b3b3; 
-        margin-top: 20px;
-        text-transform: uppercase; 
-    }
-
-    .verse-line {
-        font-size: 1.3em;
-        margin-bottom: 10px;
-        color: #e6e6e6; 
-        font-weight: 300; 
-        line-height: 1.5;
-        font-style: italic;
-    }
-
-    .chorus {
-        font-weight: 600;
-        color: #fff;
-        margin: 20px 0;
-        padding-left: 0;
-        font-size: 1.5em;
-    }
-
-
-    .btn-play {
-        background-color: #1db954; 
-        color: white;
-        border: none;
-        padding: 10px 30px;
-        font-size: 1.2em;
-        border-radius: 50px;
-        cursor: pointer;
-        transition: background-color 0.3s ease;
-        margin-top: 30px;
-    }
-
-    .btn-play:hover {
-        background-color: #1ed760; 
-    }
-
-
-    .final-chorus {
-        background: #121212; 
-        padding: 20px;
-        border-radius: 10px;
-        margin-top: 40px;
-    }
-
-    .final-chorus p {
-        font-size: 1.5em;
-        color: #fff;
-        line-height: 1.8;
-        font-weight: 400;
-    }
+<meta charset="utf-8">
+<title><?php echo $title." - ".$artist; ?></title>
+<style>
+/* basic styling for the page */
+body{font-family:Arial,sans-serif;background:#000;color:#fff;margin:0;padding:0;}
+.container{max-width:700px;margin:50px auto;background:#e74c3c;padding:30px;border-radius:10px;text-align:center;}
+h1{font-weight:bold;font-size:36px;margin-bottom:20px;}
+h2{margin-top:30px;}
+.verse-line{margin:8px 0;font-size:18px;line-height:1.5;}
+.chorus{font-weight:bold;margin:20px 0;}
+.meta-info{font-style:italic;margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.3);padding-bottom:10px;}
+.highlight{background:rgba(255,255,255,0.2);color:yellow;padding:0 4px;border-radius:3px;}
 </style>
-
-
 </head>
 <body>
-    <div class="container">
-        <h1><?php echo $title; ?></h1>
-        <p class="meta-info">Artist: <?php echo $artist; ?></p>
-        
-        <?php
-        // use a loop to repeat through the verses array
-        for ($i = 0; $i < $verseCount; $i++) {
-            
-            // display verse
-            echo "<h2><span style='color: #888;'>Verse " . ($i + 1) . "</span></h2>";
-            foreach ($verses[$i] as $line) {
-                echo "<p class='verse-line'>" . $line . "</p>\n";
-            }
+<div class="container">
+<h1><?php echo $title;?></h1>
+<p class="meta-info">Artist: <?php echo $artist;?></p>
 
-            // display chorus
-            if ($i < 2) { 
-                echo "<div class='chorus'>";
-                for ($j = 0; $j < $repeatChorus; $j++) {
-                    echo "<p>" . $chorusLines[0] . "</p>"; // "Just the two of us"
-                    echo "<p>" . $chorusLines[1] . "</p>"; // "We can make it if we try"
-                }
-                $finalLine = $chorusLines[0]; // Start with "Just the two of us"
-                $finalLine .= "<br>Building "; 
-                
-                if ($i == 0) { // Verse 1
-                    $finalLine .= $nounCastle . " in the sky";
-                } elseif ($i == 1) { // Verse 2
-                    $finalLine .= "them " . $nounCastle . " in the sky";
-                }
-                
-                echo "<p style='margin-top: 8px;'>" . $finalLine . "</p>";
-                echo "<p>" . $chorusLines[0] . "</p>"; // "Just the two of us"
-                echo "<p>You and I</p>";
-                echo "</div>";
-            }
-            
+<?php
+// loop through all verses
+for($v=0;$v<$verses_count;$v++){
+    echo "<h2>Verse ".($v+1)."</h2>"; // display verse number
 
-            if ($i == 2) {
-                echo "<div class='chorus'>";
-                for ($j = 0; $j < $repeatChorus; $j++) {
-                    echo "<p>" . $chorusLines[0] . "</p>"; // "Just the two of us"
-                    echo "<p>" . $chorusLines[1] . "</p>"; // "We can make it if we try"
+    // loop through each line in the verse
+    foreach($verses[$v] as $line){
+        // split line into individual words
+        $words = explode(" ", $line);
+        $newline = "";
+
+        // loop through each word
+        foreach($words as $w){
+            // remove punctuation for comparison
+            $clean = preg_replace("/[^a-zA-Z]/","",$w);
+
+            // check if word is a noun, verb, or adjective
+            if(in_array(strtolower($clean), $nouns) || in_array(strtolower($clean), $verbs) || in_array(strtolower($clean), $adjs)){
+                // highlight the word
+                $w = "<span class='highlight'>".$w."</span>";
+            }
+            // rebuild the line with highlighted words
+            $newline .= $w." ";
+        }
+
+        // display the line
+        echo "<p class='verse-line'>".$newline."</p>";
+    }
+
+    // show chorus after every verse except the last
+    if($v<$verses_count-1){
+        echo "<div class='chorus'>";
+        for($i=0;$i<$chorus_repeat;$i++){
+            foreach($chorus as $line){
+                $words = explode(" ", $line);
+                $newline = "";
+                foreach($words as $w){
+                    $clean = preg_replace("/[^a-zA-Z]/","",$w);
+                    if(in_array(strtolower($clean), $nouns) || in_array(strtolower($clean), $verbs) || in_array(strtolower($clean), $adjs)){
+                        $w = "<span class='highlight'>".$w."</span>";
+                    }
+                    $newline .= $w." ";
                 }
-                
-                $finalLine = $chorusLines[0]; 
-                $finalLine .= "<br>Building " . $adjectives[3] . " " . $nounCastle . " way on high"; // Verse 3 version
-                
-                echo "<p style='margin-top: 8px;'>" . $finalLine . "</p>";
-                echo "<p>" . $chorusLines[0] . "</p>";
-                echo "<p>You and I</p>";
-                echo "</div>";
+                // display chorus line
+                echo "<p>".$newline."</p>";
             }
         }
-        ?>
+        echo "</div>";
+    }
+}
+?>
 
-        <h2 style="color: #888;">Bridge/Outro</h2>
-        <div class='chorus'>
-            <p><?php echo $chorusLines[0]; ?></p>
-            <p style="font-style: normal;">(We can make it, <?php echo $chorusLines[0]; ?>)</p>
-            <p>Let's get it together baby (yeah)</p>
-            
-            <?php 
-            // using loop to display the repeated lines from the outro
-            for ($k = 0; $k < 6; $k++) {
-                echo "<p>(" . $chorusLines[0] . ")</p>";
-                echo "<p>(We can make it, " . $chorusLines[0] . ")</p>";
+<h2>Final Chorus / Outro</h2>
+<div class="chorus">
+<?php
+// repeat final chorus 3 times
+for($j=0;$j<3;$j++){
+    foreach($chorus as $line){
+        $words = explode(" ", $line);
+        $newline = "";
+        foreach($words as $w){
+            $clean = preg_replace("/[^a-zA-Z]/","",$w);
+            if(in_array(strtolower($clean), $nouns) || in_array(strtolower($clean), $verbs) || in_array(strtolower($clean), $adjs)){
+                $w = "<span class='highlight'>".$w."</span>";
             }
-            // final line from the lyrics
-            echo "<p>(" . $chorusLines[0] . ")</p>"; 
-            ?>
-        </div>
-    </div>
+            $newline .= $w." ";
+        }
+        echo "<p>".$newline."</p>";
+    }
+}
+?>
+</div>
+</div>
 </body>
 </html>
